@@ -18,7 +18,10 @@ const PAGE_H = 1056;              // 11in at 96dpi
 const args = process.argv.slice(2);
 const shotIdx = args.indexOf('--shots');
 const shotDir = shotIdx > -1 ? args[shotIdx + 1] : null;
-const files = args.filter((a, i) => !a.startsWith('--') && i !== shotIdx + 1);
+// shotIdx is -1 when --shots is absent, and -1 + 1 === 0 silently dropped the
+// first file. Only skip an index when there is genuinely a value to skip.
+const skipIdx = shotIdx > -1 ? shotIdx + 1 : -1;
+const files = args.filter((a, i) => !a.startsWith('--') && i !== skipIdx);
 if (!files.length) { console.error('usage: check-worksheet.mjs <file.html> [--shots <dir>]'); process.exit(2); }
 
 /* --- Static lint: off-token values -------------------------------------- */
@@ -26,6 +29,7 @@ function lint(src) {
   const problems = [];
   // Strip :root and .pp-age-* blocks — that is where raw values belong.
   const stripped = src
+    .replace(/\/\*[\s\S]*?\*\//g, '')      // CSS comments document real hex values
     .replace(/:root\s*\{[\s\S]*?\}/g, '')
     .replace(/\.pp-age-[\d-]+\s*\{[\s\S]*?\}/g, '')
     .replace(/\.pp-mono\s*\{[\s\S]*?\}/g, '')

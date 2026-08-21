@@ -21,6 +21,8 @@
      survives at those grey values. See MONO RULES below. */
   --pp-ink:       #1F2937;  /* [40]  charcoal — ALL body copy, always        */
   --pp-paper:     #FAFAF9;  /* [250] soft cream — SCREEN ONLY, see @media print */
+  --pp-paper-print: #FFFFFF; /* what the sheet becomes on paper               */
+  --pp-desk:      #E7E5E4;  /* the surface the sheet sits on, on screen only  */
   --pp-blue:      #3B82F6;  /* [122] borders, baselines, structure           */
   --pp-yellow:    #FBBF24;  /* [191] highlight fills, rewards                */
   --pp-pink:      #EC4899;  /* [130] icons + shapes only, never a text bg    */
@@ -140,7 +142,7 @@
 
 body {
   margin: 0;
-  background: #E7E5E4;
+  background: var(--pp-desk);
   font-family: var(--pp-font);
   color: var(--pp-ink);
 }
@@ -402,14 +404,14 @@ body {
 @page { size: letter; margin: 0; }
 
 @media print {
-  body { background: #FFF; }
+  body { background: var(--pp-paper-print); }
 
   /* Cream is a SCREEN comfort colour. Printing it means covering the whole
      page in ink for zero benefit — paper is already easy on the eyes.
      It drops to white here, which is why no component may rely on cream
      for contrast. */
   .pp-sheet {
-    background: #FFF;
+    background: var(--pp-paper-print);
     box-shadow: none;
     margin: 0;
     width: auto;
