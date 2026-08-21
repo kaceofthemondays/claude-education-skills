@@ -1,0 +1,36 @@
+{
+  "shape": "package",
+  "pkg": "@playful-pixels/worksheets",
+  "globalName": "PlayfulPixels",
+  "cssEntry": "styles/playful-pixels.css",
+  "extraFonts": [
+    "fonts/comic-neue.css"
+  ],
+  "provider": {
+    "component": "Sheet",
+    "props": {
+      "ageBand": "5-7"
+    }
+  },
+  "overrides": {
+    "ActivityCard": {
+      "cardMode": "column"
+    },
+    "InstructionBand": {
+      "cardMode": "column"
+    },
+    "Sheet": {
+      "cardMode": "column"
+    },
+    "TracingBox": {
+      "cardMode": "column"
+    },
+    "TracingRow": {
+      "cardMode": "column"
+    },
+    "WorksheetFooter": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

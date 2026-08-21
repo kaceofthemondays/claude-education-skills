@@ -16,11 +16,13 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./styles.css": "./styles/playful-pixels.css"
+    "./styles.css": "./styles/playful-pixels.css",
+    "./fonts.css": "./fonts/comic-neue.css"
   },
   "files": [
     "dist",
-    "styles"
+    "styles",
+    "fonts"
   ],
   "scripts": {
     "sync-css": "node scripts/sync-css.mjs",
