@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Playful Pixels — Blank Worksheet Template</title>
+<!-- Comic Neue has the informal single-storey 'a' and 'g' that early-years
+     handwriting schemes use. If the page must print offline, self-host the
+     font file — the fallback stack degrades to Trebuchet, which does not. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="playful-pixels.css">
+</head>
+<!-- Add class="pp-mono" to <body> to preview the photocopier version. -->
+<body>
+
+<!-- One .pp-sheet per printed page. Set the age band class: pp-age-3-5 | pp-age-5-7 | pp-age-7-9 -->
+<div class="pp-sheet pp-age-5-7">
+
+  <header class="pp-header">
+    <h1 class="pp-title">Worksheet Title</h1>
+    <div class="pp-namedate">
+      <span>Name</span>
+      <span class="pp-date">Date</span>
+    </div>
+  </header>
+
+  <main class="pp-main">
+
+    <!-- One instruction. One sentence. Present tense, verb first. -->
+    <p class="pp-instruction"><span class="pp-icon" aria-hidden="true">✏️</span> Trace each letter, then write your own.</p>
+
+    <!-- Handwriting practice -->
+    <section class="pp-trace">
+      <div class="pp-hw-row"><span class="pp-hw-text">Aa Aa Aa</span></div>
+      <div class="pp-hw-row"><span class="pp-hw-text is-outline">Aa Aa Aa</span></div>
+      <div class="pp-hw-row"><span class="pp-hw-text is-ghost">Aa</span></div>
+    </section>
+
+    <!-- Any other activity goes in a card -->
+    <section class="pp-card">
+      <h2 class="pp-card-title">Activity Name</h2>
+      <p class="pp-text">Short supporting line, if one is needed.</p>
+      <div class="pp-boxes">
+        <div class="pp-box is-given">2</div>
+        <div class="pp-box"></div>
+        <div class="pp-box"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pp-footer">
+    <span class="pp-badge"><span class="pp-icon" aria-hidden="true">⭐</span> Great job!</span>
+    <span>Playful Pixels · Worksheet Title</span>
+  </footer>
+
+</div>
+
+</body>
+</html>

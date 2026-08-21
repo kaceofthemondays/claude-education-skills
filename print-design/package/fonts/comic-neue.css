@@ -1,0 +1,21 @@
+/* Comic Neue — SIL Open Font License 1.1, by Craig Rozynski.
+   https://github.com/crozynski/comicneue
+
+   This font is not decoration. Every guide-line position in Playful Pixels is
+   derived from its measured metrics (--pp-font-x, --pp-font-asc, --pp-font-lba
+   in playful-pixels.css). Substitute a different face and the headline and
+   midline no longer describe the letters that print. Ship it. */
+@font-face {
+  font-family: 'Comic Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('./comic-neue-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Comic Neue';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('./comic-neue-700.woff2') format('woff2');
+}

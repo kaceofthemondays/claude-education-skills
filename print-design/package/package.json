@@ -1,0 +1,44 @@
+{
+  "name": "@playful-pixels/worksheets",
+  "version": "1.0.0",
+  "description": "Printable kids' worksheet components. US Letter, ages 3-9, greyscale-safe.",
+  "license": "CC-BY-SA-4.0",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./styles/playful-pixels.css",
+    "./fonts.css": "./fonts/comic-neue.css"
+  },
+  "files": [
+    "dist",
+    "styles",
+    "fonts"
+  ],
+  "scripts": {
+    "sync-css": "node scripts/sync-css.mjs",
+    "build": "npm run sync-css && tsup",
+    "prepare": "npm run build",
+    "render-check": "node scripts/render-check.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  }
+}

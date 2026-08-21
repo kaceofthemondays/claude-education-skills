@@ -25,11 +25,13 @@ The YAML schemas are not documentation. They are the interface definition. Any s
 
 ### Layer 1 — The Skill Library (this repository)
 
-100 skills across 14 domains. Each skill encodes a specific, evidence-grounded instructional or curriculum design decision — retrieval practice scheduling, rubric construction, scaffolded task modification, adaptive hint design, and 96 others.
+107 skills across 14 domains. Each skill encodes a specific, evidence-grounded instructional or curriculum design decision — retrieval practice scheduling, rubric construction, scaffolded task modification, adaptive hint design, and 103 others.
 
 An educator uses a skill by providing context through the input fields. Claude returns a structured output ready to use: a spaced practice schedule, a set of retrieval questions, a rubric with co-construction plan, a scaffolded task adapted for a specific language proficiency level.
 
 Every skill works today. No dependencies. No setup.
+
+Alongside the domains, `print-design/` holds a supporting **presentation layer**: a token-based design system that renders skill output as print-ready worksheets. It is not a skill domain and is not counted in the 107 — the skills decide what a task should be, and it decides what the printed page looks like.
 
 ### Layer 2 — Context Engine (in development)
 
@@ -69,7 +71,7 @@ The `chains_well_with` field in every skill's YAML header provides explicit chai
 
 An MCP (Model Context Protocol) server that exposes the full skill library as callable Claude tools is in development. This will allow skills to be invoked directly by AI agents and Claude Code workflows — removing the manual copy-paste step entirely and making the library natively accessible to any orchestration system that supports MCP.
 
-When complete, any MCP-compatible client will be able to discover all 100 skills, read their input requirements, call them with structured parameters, and receive typed outputs. Contributors building orchestration systems, tutoring platforms, or curriculum tools should watch for this.
+When complete, any MCP-compatible client will be able to discover all 107 skills, read their input requirements, call them with structured parameters, and receive typed outputs. Contributors building orchestration systems, tutoring platforms, or curriculum tools should watch for this.
 
 ---
 
