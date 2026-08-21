@@ -1,0 +1,409 @@
+/* ============================================================================
+   PLAYFUL PIXELS — Printable Worksheet Design System
+   Target: US Letter (8.5in x 11in) · Age bands 3-5, 5-7, 7-9 · Mono-safe
+   ----------------------------------------------------------------------------
+   HOW TO USE
+   1. Inline this whole file in a <style> block, or link it.
+   2. Wrap each printed page in <div class="pp-sheet pp-age-5-7">.
+   3. Build the page ONLY from the components below. Never hand-write a colour,
+      size or spacing value — if a token does not exist for it, add a token.
+   4. Add class "pp-mono" to <body> to preview how the page photocopies.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   1. TOKENS
+   Every value the system is allowed to use. Nothing else.
+   ------------------------------------------------------------------------- */
+:root {
+  /* --- Colour ------------------------------------------------------------
+     The number in [brackets] is the greyscale luma (0-255) a photocopier
+     produces from this colour. The whole palette is chosen so that meaning
+     survives at those grey values. See MONO RULES below. */
+  --pp-ink:       #1F2937;  /* [40]  charcoal — ALL body copy, always        */
+  --pp-paper:     #FAFAF9;  /* [250] soft cream — SCREEN ONLY, see @media print */
+  --pp-blue:      #3B82F6;  /* [122] borders, baselines, structure           */
+  --pp-yellow:    #FBBF24;  /* [191] highlight fills, rewards                */
+  --pp-pink:      #EC4899;  /* [130] icons + shapes only, never a text bg    */
+
+  /* Writing-support greys — deliberately darker than a typical #E5E7EB.
+     Anything lighter than ~#D5D5D5 drops out on a low-toner photocopier. */
+  --pp-trace:     #C7CBD1;  /* [202] the letter shape a child traces over    */
+  --pp-ghost:     #E3E6EA;  /* [229] faded final repetition (fading support) */
+  --pp-rule:      #9DB8DE;  /* [180] cap / mid / descender guide lines       */
+  --pp-baseline:  #3B82F6;  /* [122] the baseline — must read darkest of all */
+
+  /* --- Line weights ------------------------------------------------------
+     Thin lines vanish in photocopying. 3px is the floor for anything a
+     child needs to see; 1.5px is reserved for handwriting guide lines,
+     which are meant to be faint. */
+  --pp-line:        3px;
+  --pp-line-bold:   4px;
+  --pp-rule-w:      1.5px;
+  --pp-baseline-w:  2.5px;
+
+  /* --- Spacing scale ----------------------------------------------------- */
+  --pp-space-1:  8px;
+  --pp-space-2: 16px;
+  --pp-space-3: 24px;   /* default padding inside any writing area           */
+  --pp-space-4: 32px;
+  --pp-space-5: 48px;
+
+  /* --- Page geometry -----------------------------------------------------
+     0.6in (15.2mm) clears the unprintable bottom edge of consumer inkjets
+     (typically 12-15mm) and leaves room for a hole punch or staple. */
+  --pp-page-w:      8.5in;
+  --pp-page-h:      11in;
+  --pp-page-margin: 0.6in;
+
+  /* --- Shape ------------------------------------------------------------- */
+  --pp-radius-sm: 12px;
+  --pp-radius:    16px;
+  --pp-radius-lg: 24px;
+
+  /* --- Type -------------------------------------------------------------- */
+  --pp-font: 'Comic Neue', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
+  --pp-h1:    32px;
+  --pp-h2:    24px;
+  --pp-body:  18px;
+  --pp-small: 14px;
+  --pp-trace-track: 0.2em;
+
+  /* --- Age-band defaults (overridden by .pp-age-* below) ----------------- */
+  --pp-hw-h:       0.625in; /* headline-to-baseline (US primary ruling size)  */
+  --pp-trace-size: 60px;    /* tracing letter size                           */
+  --pp-box:        0.85in;  /* write-in answer box                           */
+  --pp-target:     0.44in;  /* min touch/pencil target — never go smaller    */
+}
+
+/* --- Age bands ------------------------------------------------------------
+   --pp-hw-h is the headline-to-baseline distance, which is how US primary
+   writing paper is actually specified. The dotted midline sits halfway, so
+   x-height is always half of it — 1/2in for kindergarten, 5/16in for grade
+   1-2, ~7/32in for grade 3. Letters are sized so their x-height matches.
+   Change the band class and rows, letters, boxes and text all rescale. */
+.pp-age-3-5 { --pp-hw-h: 1.0000in; --pp-trace-size: 96px; --pp-box: 1.10in;
+              --pp-body: 22px;    --pp-h2: 28px;          --pp-line: 4px;
+              --pp-target: 0.60in; }
+.pp-age-5-7 { --pp-hw-h: 0.6250in; --pp-trace-size: 60px; --pp-box: 0.85in;
+              --pp-body: 18px;    --pp-h2: 24px;          --pp-line: 3px;
+              --pp-target: 0.50in; }
+.pp-age-7-9 { --pp-hw-h: 0.4375in; --pp-trace-size: 42px; --pp-box: 0.60in;
+              --pp-body: 16px;    --pp-h2: 22px;          --pp-line: 3px;
+              --pp-target: 0.44in; }
+
+/* --- Mono preview ---------------------------------------------------------
+   Swaps every colour for the exact grey a photocopier makes of it. Toggle
+   this before you ship anything: if a component stops making sense here,
+   it is using colour to carry meaning and must be fixed. */
+.pp-mono {
+  --pp-blue:#7A7A7A; --pp-yellow:#BFBFBF; --pp-pink:#828282;
+  --pp-baseline:#7A7A7A; --pp-rule:#B4B4B4; --pp-trace:#CACACA;
+  --pp-ghost:#E5E5E5; --pp-ink:#282828; --pp-paper:#FAFAFA;
+}
+
+/* ---------------------------------------------------------------------------
+   2. PAGE
+   ------------------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #E7E5E4;
+  font-family: var(--pp-font);
+  color: var(--pp-ink);
+}
+
+.pp-sheet {
+  width: var(--pp-page-w);
+  min-height: var(--pp-page-h);
+  padding: var(--pp-page-margin);
+  margin: var(--pp-space-4) auto;
+  background: var(--pp-paper);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 18px rgba(0,0,0,.18);
+}
+
+.pp-main { flex: 1; }
+
+/* ---------------------------------------------------------------------------
+   3. COMPONENTS
+   ------------------------------------------------------------------------- */
+
+/* --- Header: title + name/date line -------------------------------------- */
+.pp-header {
+  border-bottom: var(--pp-line) solid var(--pp-blue);
+  padding-bottom: var(--pp-space-2);
+  margin-bottom: var(--pp-space-3);
+}
+.pp-title {
+  font-size: var(--pp-h1);
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0 0 var(--pp-space-2);
+}
+.pp-namedate {
+  display: flex;
+  gap: var(--pp-space-4);
+  font-size: var(--pp-small);
+  font-weight: 700;
+}
+.pp-namedate > span { display: flex; align-items: baseline; gap: var(--pp-space-1); }
+.pp-namedate > span::after {          /* the writable rule */
+  content: "";
+  display: block;
+  width: 2in;
+  border-bottom: var(--pp-rule-w) solid var(--pp-ink);
+}
+.pp-namedate .pp-date::after { width: 1.2in; }
+
+/* --- Instruction band ----------------------------------------------------
+   One instruction, one sentence, read aloud by an adult in the 3-5 band. */
+.pp-instruction {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-space-2);
+  background: var(--pp-yellow);
+  border-radius: var(--pp-radius);
+  padding: var(--pp-space-2) var(--pp-space-3);
+  margin-bottom: var(--pp-space-3);
+  font-size: var(--pp-body);
+  font-weight: 700;               /* fills carry BOLD text only — see MONO RULES */
+  line-height: 1.5;
+}
+.pp-instruction .pp-icon { font-size: 1.4em; line-height: 1; }
+
+/* --- Activity card -------------------------------------------------------- */
+.pp-card {
+  border: var(--pp-line) solid var(--pp-blue);
+  border-radius: var(--pp-radius);
+  padding: var(--pp-space-3);
+  margin-bottom: var(--pp-space-3);
+  break-inside: avoid;
+}
+.pp-card-title {
+  font-size: var(--pp-h2);
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 0 0 var(--pp-space-2);
+}
+.pp-text { font-size: var(--pp-body); line-height: 1.5; margin: 0 0 var(--pp-space-2); }
+
+/* --- Handwriting row -----------------------------------------------------
+   Three rules, matching standard US primary writing paper: headline (solid,
+   soft), midline (dotted, halfway), baseline (solid, darkest thing on the
+   page). Descenders on g, y and p fall into the gap below the row, which is
+   why the row does not clip and carries a half-row bottom margin.
+
+   Without these rules a child learns letter SHAPE but not letter PLACEMENT,
+   and writes legible letters that float at inconsistent heights.
+
+   The empty .pp-hw-anchor is a baseline peg: an empty flex item's baseline is
+   its own bottom edge, so setting its height to the headline-baseline
+   distance pins the text baseline exactly onto the drawn baseline —
+   independent of whatever the font's internal metrics happen to be. */
+.pp-trace {
+  border: var(--pp-line-bold) dashed var(--pp-blue);
+  border-radius: var(--pp-radius);
+  padding: var(--pp-space-3);
+  margin-bottom: var(--pp-space-3);
+  break-inside: avoid;
+}
+.pp-hw-row {
+  --_mid:  calc(var(--pp-hw-h) * 0.5);
+  --_dash: calc(var(--pp-hw-h) * 0.12);
+  height: var(--pp-hw-h);
+  margin-bottom: calc(var(--pp-hw-h) * 0.5);   /* descender space */
+  display: flex;
+  align-items: baseline;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--pp-rule), var(--pp-rule)),
+    repeating-linear-gradient(to right, var(--pp-rule) 0 var(--_dash), transparent var(--_dash) calc(var(--_dash) * 2)),
+    linear-gradient(var(--pp-baseline), var(--pp-baseline));
+  background-size:
+    100% var(--pp-rule-w),
+    100% var(--pp-rule-w),
+    100% var(--pp-baseline-w);
+  background-position:
+    0 0,
+    0 var(--_mid),
+    0 calc(var(--pp-hw-h) - var(--pp-baseline-w));
+}
+.pp-hw-row:last-child { margin-bottom: 0; }
+.pp-hw-anchor { flex: 0 0 0; width: 0; height: calc(var(--pp-hw-h) - var(--pp-baseline-w)); }
+.pp-hw-text {
+  font-size: var(--pp-trace-size);
+  line-height: 1;
+  letter-spacing: var(--pp-trace-track);
+  color: var(--pp-trace);
+  white-space: nowrap;
+}
+/* Outline letters: cheapest on toner, clearest edge to trace along. */
+.pp-hw-text.is-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--pp-trace);
+}
+/* Fading support: the last repetitions get lighter, then disappear. */
+.pp-hw-text.is-ghost { color: var(--pp-ghost); }
+
+/* --- Write-in boxes ------------------------------------------------------- */
+.pp-boxes { display: flex; flex-wrap: wrap; gap: var(--pp-space-2); }
+.pp-box {
+  width: var(--pp-box);
+  height: var(--pp-box);
+  border: var(--pp-line) solid var(--pp-blue);
+  border-radius: var(--pp-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--pp-box) * 0.45);
+  font-weight: 700;
+}
+.pp-box.is-given { background: var(--pp-yellow); }   /* worked example, not blank */
+
+/* --- Matching columns ----------------------------------------------------- */
+.pp-match { display: flex; justify-content: space-between; gap: var(--pp-space-5); }
+.pp-match-col { display: flex; flex-direction: column; gap: var(--pp-space-3); flex: 1; }
+.pp-match-item {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-space-2);
+  min-height: var(--pp-target);
+  font-size: var(--pp-body);
+  font-weight: 700;
+}
+.pp-match-col:last-child .pp-match-item { flex-direction: row-reverse; text-align: right; }
+.pp-dot {
+  flex: 0 0 auto;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--pp-pink);
+}
+
+/* --- Word bank ------------------------------------------------------------ */
+.pp-wordbank {
+  border: var(--pp-line) dashed var(--pp-blue);
+  border-radius: var(--pp-radius);
+  padding: var(--pp-space-2) var(--pp-space-3);
+  margin-bottom: var(--pp-space-3);
+  display: flex; flex-wrap: wrap; gap: var(--pp-space-1) var(--pp-space-3);
+  font-size: var(--pp-body); font-weight: 700;
+}
+.pp-wordbank-label { font-size: var(--pp-small); width: 100%; font-weight: 700; opacity: .75; }
+
+/* --- Number line ---------------------------------------------------------- */
+.pp-numberline { padding: var(--pp-space-2) 0 0; }
+.pp-numberline-track {
+  display: flex; justify-content: space-between;
+  border-top: var(--pp-line) solid var(--pp-ink);
+  padding-top: 0;
+}
+.pp-numberline-tick { position: relative; width: 0; }
+.pp-numberline-tick::before {
+  content: ""; position: absolute; top: calc(var(--pp-line) * -1);
+  left: -1.5px; width: var(--pp-line); height: 12px; background: var(--pp-ink);
+}
+.pp-numberline-tick > span {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  font-size: var(--pp-body); font-weight: 700;
+}
+.pp-numberline { padding-bottom: calc(var(--pp-body) + 20px); }
+
+/* --- Cut line ------------------------------------------------------------- */
+.pp-cut {
+  display: flex; align-items: center; gap: var(--pp-space-1);
+  margin: var(--pp-space-4) 0;
+  font-size: var(--pp-body);
+}
+.pp-cut::after {
+  content: ""; flex: 1;
+  border-top: var(--pp-rule-w) dashed var(--pp-ink);
+}
+
+/* --- Self-check strip ----------------------------------------------------- */
+.pp-check { display: flex; flex-direction: column; gap: var(--pp-space-2); }
+.pp-check-item {
+  display: flex; align-items: center; gap: var(--pp-space-2);
+  font-size: var(--pp-body); line-height: 1.5;
+}
+.pp-checkbox {
+  flex: 0 0 auto;
+  width: var(--pp-target); height: var(--pp-target);
+  border: var(--pp-line) solid var(--pp-blue);
+  border-radius: var(--pp-radius-sm);
+}
+
+/* --- Reward badge --------------------------------------------------------- */
+.pp-badge {
+  background: var(--pp-yellow);
+  border-radius: var(--pp-radius-sm);
+  padding: var(--pp-space-1) var(--pp-space-3);
+  display: inline-flex; align-items: center; gap: var(--pp-space-1);
+  font-size: var(--pp-body); font-weight: 700;
+}
+.pp-badge .pp-icon { font-size: 1.2em; }
+
+/* --- Footer --------------------------------------------------------------- */
+.pp-footer {
+  margin-top: var(--pp-space-3);
+  padding-top: var(--pp-space-2);
+  border-top: var(--pp-rule-w) solid var(--pp-rule);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: var(--pp-small);
+}
+
+/* ---------------------------------------------------------------------------
+   4. PRINT RULES
+   ------------------------------------------------------------------------- */
+@page { size: letter; margin: 0; }
+
+@media print {
+  body { background: #FFF; }
+
+  /* Cream is a SCREEN comfort colour. Printing it means covering the whole
+     page in ink for zero benefit — paper is already easy on the eyes.
+     It drops to white here, which is why no component may rely on cream
+     for contrast. */
+  .pp-sheet {
+    background: #FFF;
+    box-shadow: none;
+    margin: 0;
+    width: auto;
+    min-height: auto;
+    height: var(--pp-page-h);
+    break-after: page;
+  }
+  .pp-sheet:last-child { break-after: auto; }
+
+  /* Component fills (yellow bands, badges) are small and carry meaning, so
+     they are allowed to print. Keep total fill area under ~15% of the page. */
+  .pp-instruction, .pp-badge, .pp-box.is-given, .pp-dot,
+  .pp-hw-row, .pp-hw-text {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ============================================================================
+   MONO RULES — why the palette is built this way
+   ----------------------------------------------------------------------------
+   A photocopier turns each colour into one grey. Measured (luma 0-255):
+       blue #3B82F6 -> 122      yellow #FBBF24 -> 191
+       pink #EC4899 -> 130      ink    #1F2937 -> 40
+   Contrast of dark ink on each, once greyed:
+       ink on yellow  7.6:1   PASSES for any text
+       ink on pink    3.7:1   large bold text only
+       ink on blue    3.3:1   large bold text only
+   Therefore:
+     1. ALL body copy is --pp-ink on white/cream. No exceptions.
+     2. A coloured fill may carry text only if it is >=18px AND bold.
+     3. Pink is for icons, dots and shapes — never a text background.
+     4. Blue is for borders and rules — 3px minimum so it survives copying.
+     5. Nothing may be distinguished by colour alone. If two things differ,
+        they must also differ in shape, weight, label or position.
+     6. Emoji are colour bitmaps and photocopy as grey blobs. They may
+        decorate (the pencil in an instruction, the star on a badge) but may
+        never be the only carrier of something a child must decode. Pair
+        every meaningful emoji with its word, as the examples do.
+   ========================================================================== */

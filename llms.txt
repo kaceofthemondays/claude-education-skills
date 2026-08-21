@@ -12,7 +12,7 @@ Each skill encodes a specific, evidence-grounded instructional or curriculum des
 - [EVIDENCE.md](https://github.com/GarethManning/claude-education-skills/blob/main/EVIDENCE.md): Evidence standards, rating methodology, and source references
 - [IMPLEMENTATIONS.md](https://github.com/GarethManning/claude-education-skills/blob/main/IMPLEMENTATIONS.md): Known implementations and use cases
 
-## Skill Domains (100 skills across 14 domains)
+## Skill Domains (107 skills across 15 domains)
 
 - [memory-learning-science/](https://github.com/GarethManning/claude-education-skills/tree/main/memory-learning-science): 8 skills — retrieval practice, spaced practice, interleaving, cognitive load, dual coding, elaborative interrogation, feedback
 - [self-regulated-learning/](https://github.com/GarethManning/claude-education-skills/tree/main/self-regulated-learning): 5 skills — metacognition, self-regulation scaffolds, goal-setting, study strategy selection, error analysis
@@ -28,6 +28,7 @@ Each skill encodes a specific, evidence-grounded instructional or curriculum des
 - [ai-learning-science/](https://github.com/GarethManning/claude-education-skills/tree/main/ai-learning-science): 14 skills — adaptive hints, erroneous examples, AI feedback, cognitive tutoring, metacognitive monitoring, productive failure
 - [montessori-alternative-approaches/](https://github.com/GarethManning/claude-education-skills/tree/main/montessori-alternative-approaches): 4 skills — three-part lessons, prepared environment, mixed-age learning, uninterrupted work cycles
 - [original-frameworks/](https://github.com/GarethManning/claude-education-skills/tree/main/original-frameworks): 5 practitioner frameworks — clearly labelled as original, not research-backed
+- [print-design/](https://github.com/GarethManning/claude-education-skills/tree/main/print-design): 1 skill — Playful Pixels worksheet design system: tokens, components and print rules that render skill output as print-ready, photocopier-safe worksheets for ages 3–9
 
 ## For AI Agents
 

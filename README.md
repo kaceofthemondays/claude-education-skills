@@ -2,9 +2,9 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Last Commit](https://img.shields.io/github/last-commit/GarethManning/claude-education-skills)](https://github.com/GarethManning/claude-education-skills/commits/main)
-[![Skills](https://img.shields.io/badge/skills-106-blue)](https://github.com/GarethManning/claude-education-skills)
+[![Skills](https://img.shields.io/badge/skills-107-blue)](https://github.com/GarethManning/claude-education-skills)
 
-An open-source library of 106 evidence-based Claude skills for curriculum design, lesson planning, and assessment — usable today by any educator with access to Claude, and engineered for AI agent orchestration.
+An open-source library of 107 evidence-based Claude skills for curriculum design, lesson planning, and assessment — usable today by any educator with access to Claude, and engineered for AI agent orchestration.
 
 ---
 
@@ -60,7 +60,7 @@ No API key. No technical setup. No dependencies.
 
 **Claude returns:** A complete week-by-week schedule showing when to teach new content and when to revisit previous topics at expanding intervals — with specific retrieval activities for each review slot (not "review cells" but "draw and label the cell membrane from memory, then check against your notes"). The schedule follows Cepeda et al.'s (2006) meta-analysis on optimal spacing intervals, includes interleaving across topics, and comes with practical guidance on what to do when review reveals gaps.
 
-That is one skill. There are 106.
+That is one skill. There are 107.
 
 ---
 
@@ -88,7 +88,7 @@ YAML schema headers, typed input and output fields, chaining metadata, and compo
 
 ---
 
-## The 14 Domains
+## The 15 Domains
 
 | # | Domain | Skills | Focus |
 |---|--------|--------|-------|
@@ -106,6 +106,7 @@ YAML schema headers, typed input and output fields, chaining metadata, and compo
 | 12 | **AI Learning Science** | 14 | Adaptive hints, erroneous examples, digital worked examples, spacing algorithms, AI feedback, tutoring dialogue, learning analytics, collaborative learning, cognitive tutoring, self-explanation, metacognitive monitoring, productive failure, worked example transitions, formative assessment loops |
 | 13 | **Montessori & Alternative Evidence-Based Approaches** | 4 | Three-part lessons, prepared environment design, mixed-age learning, uninterrupted work cycles |
 | 14 | **Original Frameworks** | 5 | SEEDS regenerative inquiry, developmental band systems, learning target authoring, rubric logic, self-determined project design |
+| 15 | **Print & Worksheet Design** | 1 | Playful Pixels: a token-based design system that renders skill output as print-ready, mono-safe worksheets for ages 3–9 |
 
 ---
 
@@ -114,7 +115,7 @@ YAML schema headers, typed input and output fields, chaining metadata, and compo
 The library is Layer 1 of a three-layer system. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design.
 
 **Layer 1 — Skill Library** (this repository, complete and available now)
-106 skills across 14 domains. Each skill encodes a specific, evidence-grounded instructional or curriculum design decision. Works standalone today.
+107 skills across 15 domains. Each skill encodes a specific, evidence-grounded instructional or curriculum design decision. Works standalone today.
 
 **Layer 2 — Context Engine** *(in design)*
 Holds persistent information about students, classes, curriculum sequences, and assessment history. When connected, skill outputs become personalised — not generic advice about retrieval practice, but a specific retrieval schedule for this class based on what they have already learned and been assessed on.
@@ -182,7 +183,7 @@ An orchestrator calls `search_skills("retrieval practice")`, gets back candidate
 
 | Feature | Status |
 |---------|--------|
-| Layer 1 — Skill Library (106 skills) | ✅ Complete |
+| Layer 1 — Skill Library (107 skills) | ✅ Complete |
 | Layer 2 — Context Engine | 🔵 In design |
 | Layer 3 — Orchestrator | 🔵 In design |
 | MCP Server (list, get, search skills) | 🟡 Planned |
