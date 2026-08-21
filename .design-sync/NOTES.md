@@ -42,7 +42,9 @@
   defect.** These are the deliberate fallback entries in `--pp-font`, after
   Comic Neue, which *is* shipped as woff2 in `fonts/`. Nothing renders in them
   unless Comic Neue fails to load. Substitutes accepted on that basis.
-  *Pending explicit user confirmation — raise it if it is still unconfirmed.*
+  **Confirmed by the repo owner on 2026-08-21 — settled, do not re-raise.**
+  Treat this warn line as expected on every future sync; only a NEW family
+  appearing in the message is worth investigating.
 
 ## Content caveats
 
