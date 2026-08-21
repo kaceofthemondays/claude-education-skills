@@ -44,6 +44,7 @@ function lint(src) {
 }
 
 let failed = 0;
+let skipped = 0;
 let chromium = null;
 try { ({ chromium } = await import('playwright-core')); } catch { }
 
@@ -54,7 +55,12 @@ for (const f of files) {
 
   for (const p of lint(readFileSync(path, 'utf8'))) { console.log(`  ✗ TOKENS  ${p}`); failed++; }
 
-  if (!chromium) { console.log('  · install playwright-core to check page fit'); continue; }
+  if (!chromium) {
+    console.log('  ! SKIPPED page-fit and ruling checks — playwright-core not resolvable from here.');
+    console.log('    Run `npm i playwright-core` in this directory, or run the checker from one that has it.');
+    skipped++;
+    continue;
+  }
 
   const exe = process.env.PW_CHROMIUM || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
   const b = await chromium.launch(existsSync(exe) ? { executablePath: exe } : {});
@@ -148,5 +154,10 @@ for (const f of files) {
   await b.close();
 }
 
-console.log(failed ? `\n${failed} problem(s) found.\n` : '\nAll checks passed.\n');
-process.exit(failed ? 1 : 0);
+// A checker that could not run its main gates must never report success —
+// "all checks passed" when two of three were skipped is worse than a failure,
+// because it is trusted.
+if (failed) console.log(`\n${failed} problem(s) found.\n`);
+else if (skipped) console.log(`\nNo problems in the checks that ran, but ${skipped} file(s) had page-fit and ruling SKIPPED. Not a pass.\n`);
+else console.log('\nAll checks passed.\n');
+process.exit(failed || skipped ? 1 : 0);
