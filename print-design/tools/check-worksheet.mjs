@@ -5,7 +5,8 @@
    Catches the three mistakes that actually ship:
      1. The page does not fit on one sheet of Letter.
      2. Off-token values were hardcoded, so the system quietly drifts.
-     3. Something only makes sense in colour.
+     3. The tracing font does not match the --pp-font-* metric tokens, so the
+        guide lines describe letters that are not on the page.
 
    Usage:  node check-worksheet.mjs <file.html> [more.html ...] [--shots <dir>]
    Needs:  npm i playwright-core   (Chromium is expected at PLAYWRIGHT_BROWSERS_PATH)
@@ -79,6 +80,58 @@ for (const f of files) {
       console.log(`  ✓ FIT     ${label} ${h}/${PAGE_H}px, ${fill}% full${note}`);
     }
   });
+
+  // --- Ruling: do the printed glyphs actually land on the drawn lines? ----
+  // The midline and headline are derived from --pp-font-x / --pp-font-asc.
+  // Swap the tracing font without re-measuring those and every row lies.
+  // Rasterise the glyphs and scan for ink: actualBoundingBoxAscent is not
+  // reliable enough here, it disagreed with the real raster by several px.
+  const ruling = await page.evaluate(async () => {
+    const row = document.querySelector('.pp-hw-row');
+    if (!row) return null;
+    await document.fonts.ready;
+    const txt = row.querySelector('.pp-hw-text');
+    if (!txt) return null;
+    const ts = getComputedStyle(txt), cs = getComputedStyle(row);
+    const fs = parseFloat(ts.fontSize);
+    const inch = v => parseFloat(v) * (v.includes('in') ? 96 : 1);
+    const xTok = inch(cs.getPropertyValue('--pp-x-height'));
+    const asc = parseFloat(cs.getPropertyValue('--pp-font-asc'));
+    const family = ts.fontFamily.split(',')[0].replace(/["']/g, '');
+
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = Math.ceil(fs * 2);
+    const c = cv.getContext('2d');
+    const BASE = Math.round(fs * 1.4);
+    const height = ch => {
+      c.clearRect(0, 0, cv.width, cv.height);
+      c.font = `${ts.fontWeight} ${fs}px "${family}"`;
+      c.fillStyle = '#000';
+      c.fillText(ch, 4, BASE);
+      const d = c.getImageData(0, 0, cv.width, cv.height).data;
+      for (let y = 0; y < cv.height; y++)
+        for (let x = 0; x < cv.width; x++)
+          if (d[(y * cv.width + x) * 4 + 3] > 40) return BASE - y;
+      return 0;
+    };
+    return { family, fs:+fs.toFixed(1), xTok,
+             xErr:+(height('n') - xTok).toFixed(1),
+             ascErr:+(height('l') - fs * asc).toFixed(1) };
+  });
+
+  if (ruling) {
+    const tol = Math.max(1.5, ruling.xTok * 0.04);
+    const bad = Math.abs(ruling.xErr) > tol || Math.abs(ruling.ascErr) > tol;
+    if (bad) {
+      console.log(`  ✗ RULING  "${ruling.family}" does not match the metric tokens `
+        + `(midline off ${ruling.xErr}px, headline off ${ruling.ascErr}px). `
+        + `Re-measure --pp-font-x and --pp-font-asc at 400px+ for this font.`);
+      failed++;
+    } else {
+      console.log(`  ✓ RULING  "${ruling.family}" on the lines `
+        + `(midline ${ruling.xErr >= 0 ? '+' : ''}${ruling.xErr}px, headline ${ruling.ascErr >= 0 ? '+' : ''}${ruling.ascErr}px)`);
+    }
+  }
 
   if (shotDir) {
     for (const mono of [false, true]) {

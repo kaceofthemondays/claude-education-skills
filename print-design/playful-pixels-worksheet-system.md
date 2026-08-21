@@ -68,7 +68,7 @@ It exists because the rest of this library generates good *pedagogy* and then ha
 - `assets/worksheet-template.html` — blank page, correctly wired.
 - `examples/letter-Ss-age-5-7.html` — full worked example, ages 5–7.
 - `examples/shapes-and-patterns-age-3-5.html` — the same system at ages 3–5.
-- `tools/check-worksheet.mjs` — renders a worksheet and fails it for overflowing the page, hardcoding off-token values, or using inline styles.
+- `tools/check-worksheet.mjs` — renders a worksheet and fails it for overflowing the page, hardcoding off-token values, using inline styles, or printing letters that do not sit on the drawn guide lines.
 
 ```
 npm i playwright-core
@@ -81,7 +81,11 @@ Run it before you print a class set. Page overflow is the most common failure an
 
 Four rules in this system are load-bearing, and each has a reason beyond taste.
 
-**Handwriting rows carry guide lines, not just a letter to trace.** Santangelo & Graham's (2016) meta-analysis found explicit letter-formation instruction improves both legibility and writing fluency; Berninger et al. (1997) showed transcription fluency constrains what a child can compose at all. A tracing box with no baseline teaches letter *shape* while leaving letter *placement* unspecified, which is how children end up writing legible letters that float at inconsistent heights. Every writing row here draws the three rules of standard US primary paper — headline, dotted midline, baseline — with the baseline as the darkest line on the page and descenders falling into the gap below.
+**The guide lines are placed from the font's measured metrics.** Commercial primary paper puts the headline at twice the x-height, because that is the proportion of the handwriting *model* a child is taught to form. No text font has those proportions — Comic Neue's ascender is 1.50× its x-height, not 2×. Draw the headline at the paper convention and every capital stops a quarter short of it, which teaches a child that capitals do not reach the top line. So the system measures the font (`--pp-font-x`, `--pp-font-asc`, `--pp-font-desc`, `--pp-font-lba`) and puts the rules where its letters really are. Swap the tracing font and those four numbers must be re-measured — at 400px or larger, because rasterisation rounding biases them low by about 2% at 100px.
+
+Note that capitals still sit a few percent below the headline while ascenders touch it. That is Comic Neue's own design — its capitals are shorter than its ascenders (0.672 vs 0.703 em) — and it is the correct trade: pinning the headline to cap-height instead would make `l`, `h`, `b` and `d` poke above it, which reads as a mistake.
+
+**Handwriting rows carry guide lines, not just a letter to trace.** Santangelo & Graham's (2016) meta-analysis found explicit letter-formation instruction improves both legibility and writing fluency; Berninger et al. (1997) showed transcription fluency constrains what a child can compose at all. A tracing box with no baseline teaches letter *shape* while leaving letter *placement* unspecified, which is how children end up writing legible letters that float at inconsistent heights. Every writing row here draws three rules — headline, dotted midline, baseline — with the baseline as the darkest line on the page and descenders falling into the gap below.
 
 **Support fades within the page, not across the week.** Renkl & Atkinson (2003) found that gradually withdrawing scaffolding outperforms both constant support and its abrupt removal. Tracing rows therefore run solid grey → outline → ghosted → unaided, so the withdrawal happens inside a single sheet.
 
@@ -109,15 +113,17 @@ Spacing runs `8 / 16 / 24 / 32 / 48px`. Radii are `12 / 16 / 24px`. Line weights
 
 ### Age bands
 
-Set one class on the sheet and every dimension follows. `--pp-hw-h` is the headline-to-baseline distance, which is how US primary writing paper is actually specified; the dotted midline sits halfway, so x-height is always half of it. These are real ruling sizes, not invented ones.
+Set one class on the sheet and every dimension follows. The anchor is `--pp-x-height` — the physical size of the child's lowercase letters, which is what commercial primary paper is really specifying. These are its sizes.
 
-| Band | Headline→baseline | x-height | Letter size | Body | Typical US grade |
+| Band | x-height | Letter size | Headline→baseline | Body | Typical US grade |
 |---|---|---|---|---|---|
-| `.pp-age-3-5` | 1in | 1/2in (12.7mm) | 96px | 22px | Kindergarten |
-| `.pp-age-5-7` | 5/8in | 5/16in (7.9mm) | 60px | 18px | Grade 1–2 |
-| `.pp-age-7-9` | 7/16in | 7/32in (5.6mm) | 42px | 16px | Grade 3 |
+| `.pp-age-3-5` | 1/2in (12.7mm) | ~102px | 0.78in | 22px | Kindergarten |
+| `.pp-age-5-7` | 5/16in (7.9mm) | ~64px | 0.49in | 18px | Grade 1–2 |
+| `.pp-age-7-9` | 7/32in (5.6mm) | ~45px | 0.35in | 16px | Grade 3 |
 
-A consequence worth knowing before you plan a page: **kindergarten ruling is enormous.** At 1in rows, two tracing rows and one small activity is a full sheet. That is correct, not a limitation — it is how much a five-year-old's handwriting actually occupies.
+Letter size and row height are **derived**, not typed in: the letter size is whatever produces that x-height in the tracing font, and the headline goes where that font's ascenders actually reach.
+
+A consequence worth knowing before you plan a page: **kindergarten ruling is enormous.** At a half-inch x-height, two tracing rows and one small activity is a full sheet. That is correct, not a limitation — it is how much a five-year-old's handwriting actually occupies.
 
 ### Components
 
@@ -173,7 +179,7 @@ Hard constraints — a worksheet that breaks any of these is wrong:
 
 4. FADE THE SUPPORT within the page. Tracing and worked-example sequences run solid -> outline -> ghost -> unaided. Never give four identical rows of the same support level.
 
-5. HANDWRITING ROWS ALWAYS USE .pp-hw-row with its guide lines and the empty .pp-hw-anchor span. Never place tracing text in a plain box.
+5. HANDWRITING ROWS ALWAYS USE .pp-hw-row with its guide lines. Never place tracing text in a plain box, and never change the tracing font without re-measuring the --pp-font-* metric tokens.
 
 6. MONO-SAFE. All body copy is charcoal on white. Coloured fills carry only text that is >=18px and bold. Pink is never a text background. Nothing is distinguished by colour alone.
 
@@ -215,6 +221,7 @@ The system began as a written style guide. Four things changed once it had to su
 
 - **Tracing grey moved from `#E5E7EB` to `#C7CBD1`.** The original sits at roughly 1.1:1 against cream; a low-toner photocopier either drops it entirely or renders it as speckle.
 - **Page margin moved from 32px (~8.5mm) to 0.6in (15.2mm).** Most consumer inkjets cannot print within 12–15mm of the bottom edge, so borders were being clipped.
-- **Handwriting guide lines were added.** The original tracing box specified letters but not lines, which teaches shape without placement. They follow US primary ruling — three rules, not four: an early four-rule version put a descender line a hair above the next row's headline, which read as accidental double-ruling.
-- **Letter sizes roughly doubled.** The original `48px` gives a ~6.5mm x-height, which is grade-3 sizing. Matching real kindergarten ruling took the 3–5 band to 96px.
+- **Handwriting guide lines were added.** The original tracing box specified letters but not lines, which teaches shape without placement. Three rules, not four: an early four-rule version put a descender line a hair above the next row's headline, which read as accidental double-ruling.
+- **Letter sizes roughly doubled.** The original `48px` gives a ~6.5mm x-height, which is grade-3 sizing. Matching real kindergarten ruling took the 3–5 band past 100px.
+- **The ruling became font-derived.** A first attempt placed the midline at the paper convention of half the row, and capitals visibly failed to reach the headline. The rules are now computed from measured font metrics, and `check-worksheet.mjs` rasterises the glyphs and fails the sheet if they drift off the lines.
 - **The cream background stopped printing.** It is now a screen-only comfort token, so no component may depend on it for contrast — and a class set no longer costs a full page of ink each.
